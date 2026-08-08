@@ -4,15 +4,18 @@
 
 ## 📥 下载
 
-**最新版本：[v2.0.0 — 全面合规 CMIS 5.3 + 4 种 Mock 模块](https://github.com/zhh198903-ctrl/cmis-module-manager-releases/releases/latest)**
+**最新版本：[v2.0.1 — 修正 Page 10h 寄存器映射 + 开源 + 版本显示](https://github.com/zhh198903-ctrl/cmis-module-manager-releases/releases/latest)**
 
-解压 `CMIS2Customer.zip` 后包含：
+> ⚠️ **v2.0.0 及更早版本存在 Page 10h 控制寄存器地址错位问题**，在真实模块上会导致
+> TX Disable 实际翻转极性、写 RX 极性掩码误触发 ApplyDPInit。**请务必升级到 v2.0.1。**
+
+发布包文件名带版本号（如 `CMIS_dist_v2_0_1.zip`），下载后即可确认所处版本。解压后包含：
 
 | 文件 | 说明 |
 |---|---|
 | `CMIS_Module_Manager.exe` | 单文件 Windows EXE，双击即用，无需安装 Python |
 | `CMIS模块管理工具操作手册.html` | 完整操作手册（浏览器打开） |
-| `qrcode.jpg` / `download_qr.jpg` / `screenshot_main.png` | 辅助资源 |
+| `qrcode.jpg` / `screenshot_main.png` | 辅助资源 |
 
 ## 🖥 运行环境
 
@@ -36,6 +39,15 @@
 | `mock_dr8` | 800GBASE-DR8（SMF 500 m） | 数据中心 TOR-Leaf |
 | `mock_sr8` | 800GBASE-SR8（OM4 100 m） | 机架内短距 |
 | `mock_fr4x2` | 2× 400GBASE-FR4（SMF 2 km） | 园区 / 楼栋间 |
+
+## 📂 源码
+
+本工具已开源（MIT License）：**https://github.com/zhh198903-ctrl/cmis-module-manager**
+
+```bash
+pip install -r requirements.txt
+python app.py     # 浏览器打开 http://127.0.0.1:5000
+```
 
 ## 📝 反馈
 
